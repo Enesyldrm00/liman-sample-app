@@ -2,7 +2,7 @@
 import http from "node:http";
 
 // Bumped by hand in each commit, so the live response shows which commit is running.
-const RELEASE = "r6";
+const RELEASE = "crash";
 const port = Number(process.env.PORT ?? 3000);
 
 function burnCpu(ms) {
@@ -34,6 +34,9 @@ const server = http.createServer((req, res) => {
 });
 
 // 0.0.0.0, not 127.0.0.1: Liman reaches the app from another container.
+console.error("crash: exiting on purpose");
+process.exit(1);
+
 server.listen(port, "0.0.0.0", () => console.log(`listening on ${port}, release ${RELEASE}`));
 
 process.on("SIGTERM", () => {
