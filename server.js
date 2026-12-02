@@ -2,7 +2,7 @@
 import http from "node:http";
 
 // Bumped by hand in each commit, so the live response shows which commit is running.
-const RELEASE = "r5-bad";
+const RELEASE = "r6";
 const port = Number(process.env.PORT ?? 3000);
 
 function burnCpu(ms) {
@@ -15,7 +15,7 @@ function burnCpu(ms) {
 const server = http.createServer((req, res) => {
   const url = new URL(req.url ?? "/", "http://localhost");
   if (url.pathname === "/healthz") {
-    res.writeHead(500, { "content-type": "text/plain" }).end("broken\n");
+    res.writeHead(200, { "content-type": "text/plain" }).end("ok\n");
     return;
   }
   if (url.pathname === "/work") {
