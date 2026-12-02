@@ -2,7 +2,7 @@
 import http from "node:http";
 
 // Bumped by hand in each commit, so the live response shows which commit is running.
-const RELEASE = "r6";
+const RELEASE = "bad-build";
 const port = Number(process.env.PORT ?? 3000);
 
 function burnCpu(ms) {
